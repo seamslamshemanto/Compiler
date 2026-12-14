@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolyCompile — C, C++ &amp; Java Compiler Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       STAGE 1: NICE UI LANDING & LANGUAGE STUDIO LAUNCHER
+       ========================================================= -->
+  <section id="stage-landing" class="stage stage-landing active" aria-label="Stage 1: Studio Home">
+    <header class="landing-nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>PC</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">POLYCOMPILE</span>
+          <span class="brand-badge">COMPILER</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="health-pill" id="landing-health-pill" title="Backend Compiler Engine Status">
+          <span class="pulse-dot"></span>
+          <span id="landing-health-text">Checking compilers…</span>
+        </div>
+        <button type="button" class="icon-btn" id="landing-theme-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="btn btn-primary" id="hero-open-studio-btn">
+          Launch Compiler
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-tag">NATIVE TOOLCHAIN</span>
+            <span>Real GCC · G++ · OpenJDK Execution Engine</span>
+          </div>
+          <h1>
+            Write, Compile &amp; Benchmark<br />
+            <span class="gradient-text">C, C++ &amp; Java</span> in One Studio.
+          </h1>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="cta-start-cpp">
+              Start Coding Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn-accent-outline btn-lg" id="cta-run-all">
+              ⚡ Run All 3 Together
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Live Preview Card -->
+        <div class="hero-preview">
+          <div class="preview-window" id="hero-preview-window">
+            <div class="preview-titlebar">
+              <div class="window-dots">
+                <span class="dot-red"></span>
+                <span class="dot-amber"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="preview-tabs">
+                <button type="button" class="preview-tab active" data-preview="cpp">main.cpp</button>
+                <button type="button" class="preview-tab" data-preview="c">main.c</button>
+                <button type="button" class="preview-tab" data-preview="java">Main.java</button>
+              </div>
+              <span class="preview-badge" id="preview-stage-badge">● Live Typing</span>
+            </div>
+            <div class="preview-progress-track">
+              <div class="preview-progress-fill" id="preview-progress-fill"></div>
+            </div>
+            <div class="preview-editor-body">
+              <div class="preview-gutter" id="preview-gutter" aria-hidden="true">1</div>
+              <pre class="preview-code" id="hero-preview-code"></pre>
+            </div>
+            <div class="preview-output-strip" id="preview-output-strip">
+              <span class="preview-out-tag">stdout</span>
+              <code id="preview-stdout-text">Preparing compiler pipeline…</code>
+            </div>
+            <div class="preview-footer">
+              <div class="preview-io-chip" id="preview-left-chip">
+                <span class="chip-label" id="preview-stdin-label">stdin</span>
+                <code id="preview-stdin-code">5 · 1 2 3 4 5</code>
+              </div>
+              <div class="preview-io-chip success" id="preview-status-chip">
+                <span class="chip-label" id="preview-status-label">typing</span>
+                <code id="preview-status-detail">Ln 1 · 0 chars</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Language Cards Section -->
+      <section class="language-section">
+        <div class="section-header">
+          <div>
+            <h2>Choose Your Compiler Environment</h2>
+            <p>Select a language and starter template to enter Stage 2 with preconfigured flags and I/O.</p>
+          </div>
+        </div>
+
+        <div class="lang-cards">
+          <!-- C Card -->
+          <article class="lang-card" data-lang="c">
+            <div class="lang-card-top">
+              <div class="lang-emblem emblem-c">C</div>
+              <div class="lang-meta">
+                <h3>C Language</h3>
+                <span class="compiler-tag" id="card-ver-c">gcc · Checking…</span>
+              </div>
+              <span class="std-chip">C17 / C23</span>
+            </div>
+            <p class="lang-desc">
+              Low-level systems programming with full GCC optimization levels (<code>-O0</code> to <code>-Ofast</code>), strict <code>-Wall -Wextra</code>, and math/POSIX linking.
+            </p>
+            <div class="template-pills">
+              <button type="button" class="tpl-pill" data-lang="c" data-tpl="hello">Hello &amp; Input</button>
+              <button type="button" class="tpl-pill" data-lang="c" data-tpl="pointers">Pointers &amp; Structs</button>
+              <button type="button" class="tpl-pill" data-lang="c" data-tpl="sieve">Prime Sieve</button>
+            </div>
+            <button type="button" class="btn btn-card launch-lang-btn" data-lang="c">
+              Open C Workbench
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- C++ Card -->
+          <article class="lang-card featured" data-lang="cpp">
+            <div class="lang-card-top">
+              <div class="lang-emblem emblem-cpp">C++</div>
+              <div class="lang-meta">
+                <h3>C++ Modern</h3>
+                <span class="compiler-tag" id="card-ver-cpp">g++ · Checking…</span>
+              </div>
+              <span class="std-chip">C++20 / C++23</span>
+            </div>
+            <p class="lang-desc">
+              High-performance STL, templates, lambdas, and competitive programming fast I/O with live 6-phase pipeline inspection.
+            </p>
+            <div class="template-pills">
+              <button type="button" class="tpl-pill" data-lang="cpp" data-tpl="hello">Fast I/O &amp; STL</button>
+              <button type="button" class="tpl-pill" data-lang="cpp" data-tpl="dijkstra">Graph Shortest Path</button>
+              <button type="button" class="tpl-pill" data-lang="cpp" data-tpl="oop">Smart Pointers &amp; OOP</button>
+            </div>
+            <button type="button" class="btn btn-primary launch-lang-btn" data-lang="cpp">
+              Open C++ Workbench
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </article>
+
+          <!-- Java Card -->
+          <article class="lang-card" data-lang="java">
+            <div class="lang-card-top">
+              <div class="lang-emblem emblem-java">Java</div>
+              <div class="lang-meta">
+                <h3>Java LTS</h3>
+                <span class="compiler-tag" id="card-ver-java">javac · Checking…</span>
+              </div>
+              <span class="std-chip">JDK 25 / 21</span>
+            </div>
+            <p class="lang-desc">
+              Automatic public class detection, <code>-Xlint:all</code> diagnostics, records, streams, and JVM execution with custom CLI arguments.
+            </p>
+            <div class="template-pills">
+              <button type="button" class="tpl-pill" data-lang="java" data-tpl="hello">Scanner &amp; Streams</button>
+              <button type="button" class="tpl-pill" data-lang="java" data-tpl="records">Records &amp; Pattern Match</button>
+              <button type="button" class="tpl-pill" data-lang="java" data-tpl="dp">Dynamic Programming</button>
+            </div>
+            <button type="button" class="btn btn-card launch-lang-btn" data-lang="java">
+              Open Java Workbench
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Advanced Features & Saved Snippets Row -->
+      <section class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">⚡</div>
+          <h4>Clickable Diagnostics</h4>
+          <p>Compiler errors and warnings are parsed with line &amp; column numbers—click any error to jump straight to that line.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🔬</div>
+          <h4>6-Phase Source Traceability</h4>
+          <p>Click any token, AST node, IR, optimization, or assembly line to highlight its exact origin in source code.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🎛️</div>
+          <h4>Full Compiler Flags</h4>
+          <p>Control language standards, <code>-O0</code>..<code>-Ofast</code> optimization, <code>-Wall -Werror</code>, custom flags, and runtime <code>argv</code>.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">💾</div>
+          <h4>Snippets &amp; File I/O</h4>
+          <p>Save snippets locally, upload <code>.c</code>/<code>.cpp</code>/<code>.java</code> files from disk, export output, and inspect run history.</p>
+        </div>
+      </section>
+
+      <!-- Recent Saved Snippets (populated dynamically if any) -->
+      <section id="landing-saved-section" class="saved-landing-section hidden">
+        <div class="section-header">
+          <div>
+            <h2>Saved Snippets</h2>
+            <p>Resume your local workspace snapshots in one click.</p>
+          </div>
+        </div>
+        <div id="landing-saved-list" class="saved-cards-grid"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: ADVANCED INPUT & OUTPUT COMPILER WORKBENCH
+       ========================================================= -->
+  <section id="stage-workbench" class="stage stage-workbench" aria-label="Stage 2: Compiler Workbench">
+    <!-- Top IDE Toolbar -->
+    <header class="ide-topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn btn-ghost btn-sm" id="back-to-landing-btn" title="Back to Stage 1 Studio Hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Home</span>
+        </button>
+
+        <div class="ide-brand-mini">
+          <span class="mini-logo">PC</span>
+          <span class="mini-title">POLYCOMPILE STUDIO</span>
+        </div>
+
+        <!-- Language Segmented Control -->
+        <div class="lang-switch" role="tablist" aria-label="Compiler Language">
+          <button type="button" class="lang-seg" data-lang="c" role="tab">C</button>
+          <button type="button" class="lang-seg active" data-lang="cpp" role="tab">C++</button>
+          <button type="button" class="lang-seg" data-lang="java" role="tab">Java</button>
+          <button type="button" class="lang-seg lang-seg-all" data-lang="all" role="tab" title="Edit &amp; Run C, C++, and Java Together">All 3</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Templates Dropdown -->
+        <div class="control-group">
+          <select id="template-select" class="ide-select" title="Load Code Template">
+            <option value="">Templates…</option>
+          </select>
+        </div>
+
+        <button type="button" class="icon-btn" id="upload-file-btn" title="Open Local Source File">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        </button>
+        <input type="file" id="file-upload-input" accept=".c,.cpp,.cc,.cxx,.h,.hpp,.java,.txt" hidden />
+
+        <button type="button" class="icon-btn" id="download-code-btn" title="Download Source File">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="save-snippet-btn" title="Save Snippet (Ctrl+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="snippets-drawer-btn" title="Saved Snippets Library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="layout-toggle-btn" title="Switch Split / Stacked Layout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="ide-theme-btn" title="Toggle Dark/Light Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-run-all" id="run-all-btn" title="Compile &amp; Run C, C++, and Java Together (Ctrl+Shift+Enter)">
+          <span class="run-spinner hidden" id="run-all-spinner"></span>
+          <span id="run-all-label">⚡ Run All 3</span>
+        </button>
+
+        <button type="button" class="btn btn-run" id="run-btn" title="Compile &amp; Run Active Language (Ctrl+Enter or F9)">
+          <span class="run-spinner hidden" id="run-spinner"></span>
+          <svg class="run-play-icon" id="run-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span id="run-btn-label">Compile &amp; Run</span>
+          <kbd class="kbd-hint">Ctrl+↵</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile/Tablet Sticky Active Source Preview Bar -->
+    <div id="mobile-sticky-code" class="mobile-sticky-code hidden" aria-live="polite">
+      <div class="mobile-sticky-meta" id="mobile-sticky-meta">Source Preview</div>
+      <pre class="mobile-sticky-pre" id="mobile-sticky-pre"></pre>
+    </div>
+
+    <!-- Main Resizable Workspace -->
+    <div id="workspace-split" class="workspace-split">
+      <!-- LEFT PANE: ADVANCED CODE EDITOR -->
+      <section id="editor-pane" class="pane editor-pane" aria-label="Source Code Editor">
+        <div class="pane-header">
+          <div class="file-tab-group">
+            <div class="file-tab active">
+              <span class="file-dot" id="editor-lang-dot"></span>
+              <span id="editor-filename">main.cpp</span>
+            </div>
+            <select id="editor-lang-select" class="editor-lang-select" title="Change Coding Language" aria-label="Change Coding Language">
+              <option value="c">C (gcc)</option>
+              <option value="cpp" selected>C++ (g++)</option>
+              <option value="java">Java (javac)</option>
+              <option value="all">All 3 (Side-by-Side)</option>
+            </select>
+          </div>
+          <div class="pane-tools">
+            <button type="button" class="tool-btn" id="find-toggle-btn" title="Find &amp; Replace (Ctrl+F)">Find</button>
+            <button type="button" class="tool-btn" id="wrap-toggle-btn" title="Toggle Word Wrap">Wrap: Off</button>
+            <button type="button" class="tool-btn" id="font-dec-btn" title="Decrease Font Size">A-</button>
+            <button type="button" class="tool-btn" id="font-inc-btn" title="Increase Font Size">A+</button>
+            <button type="button" class="tool-btn" id="copy-code-btn" title="Copy Code">Copy</button>
+            <button type="button" class="tool-btn" id="reset-code-btn" title="Reset to Template">Reset</button>
+          </div>
+        </div>
+
+        <!-- Find & Replace Overlay Bar -->
+        <div id="find-bar" class="find-bar hidden">
+          <input type="text" id="find-input" class="find-input" placeholder="Find…" />
+          <input type="text" id="replace-input" class="find-input" placeholder="Replace…" />
+          <span id="find-count" class="find-count">0 matches</span>
+          <button type="button" class="tool-btn" id="find-next-btn">Next</button>
+          <button type="button" class="tool-btn" id="replace-one-btn">Replace</button>
+          <button type="button" class="tool-btn" id="replace-all-btn">All</button>
+          <button type="button" class="tool-btn" id="find-close-btn" aria-label="Close Find">✕</button>
+        </div>
+
+        <!-- Syntax-Highlighted Editor Surface -->
+        <div class="editor-container" id="editor-container">
+          <div class="line-gutter" id="line-gutter" aria-hidden="true"></div>
+          <div class="code-stage" id="code-stage">
+            <div class="error-lines-layer" id="error-lines-layer" aria-hidden="true"></div>
+            <div class="active-line-highlight" id="active-line-highlight" aria-hidden="true"></div>
+            <pre class="code-highlight" id="code-highlight" aria-hidden="true"><code id="code-highlight-inner"></code></pre>
+            <textarea
+              id="code-textarea"
+              class="code-textarea"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="Source Code Input"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Multi-Language All-3 Simultaneous Editor Grid -->
+        <div id="multi-editor-grid" class="multi-editor-grid hidden" aria-label="All 3 Languages Editor">
+          <div class="multi-editor-card" data-multi-lang="c">
+            <div class="multi-card-head">
+              <span class="file-dot" style="background:#0ea5e9"></span>
+              <strong>C</strong>
+              <span class="multi-filename">main.c</span>
+              <button type="button" class="tool-btn multi-focus-btn" data-focus-lang="c">Expand</button>
+            </div>
+            <textarea id="multi-code-c" class="multi-textarea" spellcheck="false" aria-label="C Source Code"></textarea>
+          </div>
+          <div class="multi-editor-card" data-multi-lang="cpp">
+            <div class="multi-card-head">
+              <span class="file-dot" style="background:#6366f1"></span>
+              <strong>C++</strong>
+              <span class="multi-filename">main.cpp</span>
+              <button type="button" class="tool-btn multi-focus-btn" data-focus-lang="cpp">Expand</button>
+            </div>
+            <textarea id="multi-code-cpp" class="multi-textarea" spellcheck="false" aria-label="C++ Source Code"></textarea>
+          </div>
+          <div class="multi-editor-card" data-multi-lang="java">
+            <div class="multi-card-head">
+              <span class="file-dot" style="background:#f97316"></span>
+              <strong>Java</strong>
+              <span class="multi-filename">Main.java</span>
+              <button type="button" class="tool-btn multi-focus-btn" data-focus-lang="java">Expand</button>
+            </div>
+            <textarea id="multi-code-java" class="multi-textarea" spellcheck="false" aria-label="Java Source Code"></textarea>
+          </div>
+        </div>
+
+        <!-- Traceability Status Indicator -->
+        <div id="trace-status-bar" class="trace-status-bar hidden" role="status">
+          <span id="trace-status-text"></span>
+          <button type="button" class="tool-btn" id="clear-trace-btn" title="Clear active highlight (Esc)">Clear (Esc)</button>
+        </div>
+
+        <!-- Inline Error Location Bar -->
+        <div id="editor-error-banner" class="editor-error-banner hidden" role="status"></div>
+
+        <footer class="editor-statusbar">
+          <div class="status-left">
+            <span id="cursor-pos">Ln 1, Col 1</span>
+            <span class="sep">·</span>
+            <span id="doc-stats">0 lines · 0 chars</span>
+            <span class="sep">·</span>
+            <span id="selection-stats" class="hidden"></span>
+          </div>
+          <div class="status-right">
+            <span id="toolchain-status-mini">Toolchain Ready</span>
+            <span class="sep">·</span>
+            <span>UTF-8 · Spaces: 4</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Vertical Resizer -->
+      <div id="resizer-v" class="resizer resizer-v" role="separator" aria-orientation="vertical" title="Drag to resize editor and I/O"></div>
+
+      <!-- RIGHT PANE: INPUT, OUTPUT & 6-PHASE COMPILER WORKBENCH -->
+      <section id="io-pane" class="pane io-pane" aria-label="Input and Output Workbench">
+        <!-- TOP HALF-SPACE ROW: INPUT (50%) + OUTPUT (50%) -->
+        <div id="io-top-row" class="io-top-row">
+          <!-- INPUT SECTION -->
+          <div id="input-panel" class="io-subpanel input-panel">
+            <div class="pane-header">
+              <div class="subpanel-tabs">
+                <button type="button" class="subtab active" data-input-tab="stdin">
+                  Input (stdin)
+                </button>
+              </div>
+              <div class="pane-tools" id="stdin-tools">
+                <button type="button" class="tool-btn" id="clear-stdin-btn">Clear</button>
+              </div>
+            </div>
+
+            <!-- Stdin Input -->
+            <div id="input-tab-stdin" class="input-tab-body active">
+              <textarea
+                id="stdin-textarea"
+                class="io-textarea"
+                placeholder="Enter program input (stdin) here…"
+                spellcheck="false"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- DEDICATED OUTPUT SECTION -->
+          <div id="console-panel" class="io-subpanel console-panel">
+            <div class="pane-header">
+              <div class="subpanel-tabs">
+                <button type="button" class="subtab active">
+                  Output
+                </button>
+                <span class="status-badge status-idle" id="exec-status-badge">READY</span>
+              </div>
+              <div class="pane-tools">
+                <button type="button" class="tool-btn" id="copy-output-btn" title="Copy Output">Copy</button>
+                <button type="button" class="tool-btn" id="download-output-btn" title="Download Output">Export</button>
+                <button type="button" class="tool-btn" id="clear-output-btn" title="Clear Output">Clear</button>
+              </div>
+            </div>
+            <div id="compile-progress-bar" class="compile-progress-bar hidden" aria-hidden="true">
+              <div class="compile-progress-fill"></div>
+            </div>
+            <div class="console-panel-body">
+              <div id="console-empty" class="empty-state">
+                <div class="empty-icon">▶</div>
+                <p>Click <strong>Compile &amp; Run</strong> or <kbd>Ctrl+Enter</kbd>.</p>
+              </div>
+              <pre id="console-stdout" class="console-pre hidden"></pre>
+              <div id="console-stderr-wrap" class="stderr-wrap hidden">
+                <div class="stderr-label">Standard Error (stderr)</div>
+                <pre id="console-stderr" class="console-pre stderr-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Resizer -->
+        <div id="resizer-h" class="resizer resizer-h" role="separator" aria-orientation="horizontal" title="Drag to resize Input/Output and Compiler Phases"></div>
+
+        <!-- BOTTOM SECTION: 6 PHASES & COMPILER ANALYSIS -->
+        <div id="output-panel" class="io-subpanel output-panel">
+          <!-- Telemetry Bar -->
+          <div class="telemetry-bar">
+            <div class="telemetry-left">
+              <span class="telemetry-chip" id="tel-compile-time" title="Compilation Time">Compile: —</span>
+              <span class="telemetry-chip" id="tel-run-time" title="Execution Time">Run: —</span>
+              <span class="telemetry-chip" id="tel-exit-code" title="Process Exit Code">Exit: —</span>
+              <span class="telemetry-chip" id="tel-artifact-size" title="Compiled Binary / Bytecode Size">Size: —</span>
+            </div>
+          </div>
+
+          <div class="pane-header output-tabs-header">
+            <div class="subpanel-tabs">
+              <button type="button" class="subtab active" data-output-tab="phases">
+                6 Phases
+              </button>
+              <button type="button" class="subtab" data-output-tab="symbols">
+                Symbol Table <span class="count-pill" id="symbol-count-pill">0</span>
+              </button>
+              <button type="button" class="subtab" data-output-tab="diagnostics">
+                Errors <span class="count-pill hidden" id="diag-count-pill">0</span>
+              </button>
+              <button type="button" class="subtab" data-output-tab="allrun">
+                All 3 <span class="count-pill hidden" id="allrun-count-pill">0/3</span>
+              </button>
+              <button type="button" class="subtab" data-output-tab="telemetry">
+                History
+              </button>
+            </div>
+            <div class="pane-tools">
+              <button type="button" class="tool-btn" id="toggle-expand-io-btn" title="Expand / Restore 6 Phases Space">Expand</button>
+            </div>
+          </div>
+
+          <!-- Output Tab 2: 6-Phase Compiler Pipeline (Front-End + Back-End) -->
+          <div id="output-tab-phases" class="output-tab-body active">
+            <div class="phases-tab-bar" role="tablist" aria-label="6 Compiler Phases">
+              <button type="button" class="phase-tab active" data-phase-tab="01" role="tab" aria-selected="true">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">1. Lexical</span>
+                <span class="phase-count-badge" id="phase-badge-01">0</span>
+              </button>
+              <button type="button" class="phase-tab" data-phase-tab="02" role="tab" aria-selected="false">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">2. Syntax</span>
+                <span class="phase-count-badge" id="phase-badge-02">AST</span>
+              </button>
+              <button type="button" class="phase-tab" data-phase-tab="03" role="tab" aria-selected="false">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">3. Semantic</span>
+                <span class="phase-count-badge" id="phase-badge-03">0</span>
+              </button>
+              <button type="button" class="phase-tab" data-phase-tab="04" role="tab" aria-selected="false">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">4. TAC</span>
+                <span class="phase-count-badge" id="phase-badge-04">0</span>
+              </button>
+              <button type="button" class="phase-tab" data-phase-tab="05" role="tab" aria-selected="false">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">5. Optimize</span>
+                <span class="phase-count-badge" id="phase-badge-05">0</span>
+              </button>
+              <button type="button" class="phase-tab" data-phase-tab="06" role="tab" aria-selected="false">
+                <span class="phase-dot"></span>
+                <span class="phase-tab-label">6. Code Gen</span>
+                <span class="phase-count-badge" id="phase-badge-06">0</span>
+              </button>
+            </div>
+            <div id="phases-stage-body" class="phases-stage-body"></div>
+          </div>
+
+          <!-- Dedicated Utility Tab: Symbol Table -->
+          <div id="output-tab-symbols" class="output-tab-body">
+            <div id="symbols-drawer-body" class="symbols-drawer-body"></div>
+          </div>
+
+          <!-- Output Tab 1.5: All 3 Languages Simultaneous Comparison -->
+          <div id="output-tab-allrun" class="output-tab-body">
+            <div id="allrun-benchmark" class="allrun-benchmark hidden"></div>
+            <div id="allrun-results-grid" class="allrun-results-grid">
+              <div class="empty-state">
+                <div class="empty-icon">⚡</div>
+                <p>Click <strong>⚡ Run All 3</strong> to compile &amp; run <strong>C</strong>, <strong>C++</strong>, and <strong>Java</strong> simultaneously on the same input.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Tab 2: Parsed Diagnostics -->
+          <div id="output-tab-diagnostics" class="output-tab-body">
+            <div id="diagnostics-list" class="diagnostics-list"></div>
+            <div id="raw-compile-wrap" class="raw-compile-wrap hidden">
+              <div class="stderr-label">Raw Compiler Output</div>
+              <pre id="raw-compile-pre" class="console-pre"></pre>
+            </div>
+          </div>
+
+          <!-- Output Tab 4: Command & Run History -->
+          <div id="output-tab-telemetry" class="output-tab-body">
+            <div class="cmd-card">
+              <div class="cmd-row">
+                <span class="cmd-label">Compile Cmd</span>
+                <code id="cmd-compile-text">—</code>
+              </div>
+              <div class="cmd-row">
+                <span class="cmd-label">Execute Cmd</span>
+                <code id="cmd-run-text">—</code>
+              </div>
+            </div>
+            <div class="history-header">
+              <span>Recent Runs</span>
+              <button type="button" class="tool-btn" id="clear-history-btn">Clear History</button>
+            </div>
+            <div id="run-history-list" class="run-history-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Saved Snippets Slide-Over Modal -->
+  <div id="snippets-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="snippets-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="snippets-modal-title">Saved Snippets Library</h3>
+        <button type="button" class="icon-btn" id="close-snippets-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-save-row">
+        <input type="text" id="snippet-name-input" class="flag-input" placeholder="Snippet name (e.g. Dijkstra C++20)…" />
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-save-snippet-btn">Save Current</button>
+      </div>
+      <div id="modal-snippets-list" class="modal-snippets-list"></div>
+    </div>
+  </div>
+
+  <script src="/engine/spans.js"></script>
+  <script src="/engine/lexer.js"></script>
+  <script src="/engine/ast.js"></script>
+  <script src="/engine/parser.js"></script>
+  <script src="/engine/symbol.js"></script>
+  <script src="/engine/semantic.js"></script>
+  <script src="/engine/codegen.js"></script>
+  <script src="/compiler-pipeline.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
